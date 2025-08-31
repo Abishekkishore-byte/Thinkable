@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thinkable Media — We Design Your Desire</title>
+<meta name="description" content="Thinkable Media — teen creative design agency. Cheap & best alternative to expensive agencies. UI/UX, Branding, Ads, Strategy, Websites & Apps." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME & FONTS ============ */
+:root{
+  --bg:#050510;                    /* Background Dark */
+  --text:#e5f1ff;                  /* Muted Text */
+  --cyan:#7dd3fc;
+  --violet:#a78bfa;
+  --pink:#ff6ec4;
+
+  /* replaced green heading with a new expressive gradient */
+  --heading-grad: linear-gradient(90deg,#7dd3fc,#a78bfa,#ff6ec4);
+  --grad-cyan-violet: linear-gradient(90deg,#7dd3fc,#a78bfa);
+  --grad-pink-violet: linear-gradient(90deg,#ff6ec4,#7873f5);
+  --grad-accent: linear-gradient(90deg,#7dd3fc,#a78bfa,#ff6ec4);
+
+  --glass: rgba(255,255,255,.06);
+  --glass-stroke: rgba(125,211,252,.18);
+  --shadow-1: 0 10px 30px rgba(127, 86, 217, .16), inset 0 1px 0 rgba(255,255,255,.04);
+  --radius:18px; --dur:.6s;
+  --max-width:1200px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #0b0b1c 0%, transparent 60%),
+    radial-gradient(1000px 500px at 120% 10%, #12122a 0%, transparent 60%),
+    var(--bg);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+
+/* glossy overlay */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background:
+    radial-gradient(70% 100% at 50% 0%, rgba(255,255,255,.04), transparent),
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+  mix-blend-mode:overlay; opacity:.24;
+}
+
+/* ===== PARTICLES CANVAS ===== */
+#particles{ position:fixed; inset:0; z-index:-1; display:block }
+
+/* ===== HEADER ===== */
+header{
+  position:sticky; top:0; z-index:60;
+  backdrop-filter:saturate(140%) blur(8px);
+  background:linear-gradient(180deg, rgba(6,7,18,.78), rgba(6,7,18,.36));
+  border-bottom:1px solid rgba(125,211,252,.08);
+}
+.nav{
+  max-width:var(--max-width); margin:auto; padding:14px 20px; display:flex; align-items:center; gap:18px;
+}
+.brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text) }
+.brand .wordmark{
+  font-family:"Space Grotesk", sans-serif;
+  font-weight:700; letter-spacing:.2px; font-size:1.05rem;
+  background:var(--heading-grad); -webkit-background-clip:text; color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+.logo-svg{ width:44px; height:44px; filter:drop-shadow(0 6px 28px rgba(125,211,252,.14)) }
+
+/* nav */
+nav{ margin-left:auto }
+nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:8px; align-items:center }
+nav a{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 14px; border-radius:12px; text-decoration:none; color:var(--text);
+  font-weight:600; font-size:.95rem; transition: transform .25s ease, color .25s ease;
+}
+nav a:hover{ transform:translateY(-3px); color: #fff; text-shadow:0 6px 28px rgba(125,211,252,.06) }
+
+/* ===== HERO (slogan only + button) ===== */
+section{ scroll-margin-top:90px }
+.hero{
+  min-height:86vh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+  padding:48px 18px; text-align:center;
+}
+.hero-inner{ max-width:var(--max-width); width:100%; display:flex; flex-direction:column; gap:28px; align-items:center; justify-content:center }
+.hero-h{
+  font-family:"Space Grotesk", sans-serif;
+  font-size:clamp(2.6rem,7vw,4.2rem); line-height:1.02; font-weight:700;
+  background:var(--grad-accent); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  letter-spacing:.4px;
+  filter: drop-shadow(0 40px 120px rgba(125,211,252,.12));
+  opacity:0; transform:translateY(18px);
+  animation: heroIn .9s cubic-bezier(.2,.9,.3,1) forwards;
+}
+/* gradient sweep animation */
+.hero-h::after{
+  content:""; position:absolute; left:0; right:0; top:0; bottom:0; pointer-events:none;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.06) 40%, rgba(255,255,255,0.02) 100%);
+  mix-blend-mode: overlay; border-radius:10px;
+  animation: sweep 6s linear infinite;
+}
+@keyframes heroIn { to{ opacity:1; transform:none } }
+@keyframes sweep { 0%{ transform:translateX(-30%) } 100%{ transform:translateX(130%) } }
+
+/* hero button */
+.hero-cta{
+  display:inline-flex; gap:12px; align-items:center; padding:14px 22px; border-radius:999px;
+  background:var(--grad-cyan-violet); color:#041018; font-weight:800; border:none; cursor:pointer;
+  box-shadow:0 22px 56px rgba(125,211,252,.18), inset 0 1px 0 rgba(255,255,255,.2);
+  transform:translateY(14px); opacity:0; animation: heroBtn .9s .12s cubic-bezier(.2,.9,.3,1) forwards;
+}
+@keyframes heroBtn { to{ opacity:1; transform:none } }
+.hero-cta:active{ transform:translateY(0) scale(.98) }
+
+/* small subtle microtext under button */
+.hero-sub{ color: rgba(229,241,255,.78); font-weight:600; opacity:.9; margin-top:6px; font-size:.95rem }
+
+/* ===== DOUBLE-LINED RIBBON ===== */
+.ribbon-wrap{ width:100%; display:flex; justify-content:center; padding:12px 0 28px; gap:10px }
+.ribbon{
+  max-width:var(--max-width); width:100%; overflow:hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+  border-radius:999px; border:1px solid rgba(255,255,255,.02); padding:10px 6px;
+}
+.track{
+  display:flex; gap:22px; white-space:nowrap; width:max-content; align-items:center;
+  animation: moveLeft 28s linear infinite;
+}
+.track.reverse{ animation: moveRight 34s linear infinite }
+.track .pill{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:8px 16px; border-radius:999px; font-weight:800; letter-spacing:.2px;
+  background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.03);
+  color:var(--text);
+  transform:translateZ(0);
+}
+@keyframes moveLeft{ from{ transform:translateX(0)} to{ transform:translateX(-50%)} }
+@keyframes moveRight{ from{ transform:translateX(0)} to{ transform:translateX(50%)} }
+
+/* ===== CONTAINER / SECTIONS ===== */
+.container{ max-width:var(--max-width); margin:0 auto; padding:48px 18px; }
+
+/* ===== SERVICES ===== */
+.section-title{
+  font-family:"Space Grotesk", sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem); margin:0 0 16px; font-weight:700;
+  background:var(--heading-grad); -webkit-background-clip:text; color:transparent;
+}
+.grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:20px }
+@media (max-width:920px){ .grid{ grid-template-columns:1fr 1fr } }
+@media (max-width:640px){ .grid{ grid-template-columns:1fr } }
+
+.service{
+  border-radius:16px; padding:18px; position:relative; overflow:hidden; cursor:pointer;
+  border:1px solid rgba(255,255,255,.03);
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+  transition: transform .25s ease, box-shadow .25s ease;
+  box-shadow: var(--shadow-1);
+}
+.service:hover{ transform:translateY(-8px); box-shadow:0 32px 80px rgba(167,139,250,.12) }
+.service h3{
+  margin:0 0 6px; font-family:"Space Grotesk", sans-serif; font-size:1.05rem;
+  background:var(--heading-grad); -webkit-background-clip:text; color:transparent;
+}
+.service p{ margin:0 0 10px; opacity:.92; font-size:.95rem; line-height:1.45 }
+.service .benefits{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+.service .chip{ font-size:.8rem; padding:6px 8px; border-radius:999px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.02) }
+
+/* expand area */
+.service .more{ max-height:0; overflow:hidden; transition:max-height var(--dur) ease, opacity var(--dur) ease; opacity:0; margin-top:10px }
+.service.open .more{ max-height:260px; opacity:1 }
+
+/* ===== ABOUT (expanded) ===== */
+.about{ display:grid; grid-template-columns:1.25fr .75fr; gap:22px; align-items:start; margin-top:18px }
+@media (max-width:930px){ .about{ grid-template-columns:1fr } }
+.panel{ padding:18px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.03); box-shadow:var(--shadow-1) }
+.kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px }
+.kpi{ text-align:center; padding:16px; border-radius:12px; background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.02) }
+
+/* ===== TESTIMONIALS / CASES ===== */
+.cases{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px }
+@media (max-width:920px){ .cases{ grid-template-columns:1fr } }
+.case{ padding:16px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.03) }
+
+/* ===== CONTACT redesign ===== */
+.contact-wrap{ display:grid; grid-template-columns:1fr 420px; gap:20px; align-items:start; margin-top:12px }
+@media (max-width:980px){ .contact-wrap{ grid-template-columns:1fr } }
+.contact-card{
+  padding:20px; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.03); box-shadow:var(--shadow-1);
+}
+.contact-card h3{ margin:0 0 8px; font-family:"Space Grotesk", sans-serif; background:var(--heading-grad); -webkit-background-clip:text; color:transparent }
+.field{ margin:10px 0; display:flex; flex-direction:column; gap:8px }
+input, textarea{
+  background: rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.02); color:var(--text);
+  padding:12px 14px; border-radius:10px; outline:none; font-size:1rem;
+  transition: box-shadow .15s ease, transform .08s ease;
+}
+input:focus, textarea:focus{ box-shadow:0 8px 28px rgba(125,211,252,.08); border-color:rgba(125,211,252,.28) }
+.time-choices{ display:flex; gap:8px; flex-wrap:wrap; margin-top:6px }
+.time-choices button{ padding:8px 12px; border-radius:10px; border:none; cursor:pointer; background:rgba(255,255,255,.02); color:var(--text) }
+.time-choices button:hover{ transform:translateY(-3px); background:linear-gradient(90deg,#7dd3fc,#a78bfa) ; color:#031018 }
+
+/* side panel with QR + info */
+.side{
+  padding:18px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.02);
+  display:flex; flex-direction:column; gap:10px; align-items:center;
+}
+.side img{ width:180px; height:180px; border-radius:12px; border:1px solid rgba(255,255,255,.03) }
+
+/* buttons */
+.btn{ padding:12px 16px; border-radius:12px; background:linear-gradient(90deg,#42e695,#3bb2b8); border:none; color:#04120f; font-weight:800; cursor:pointer; box-shadow:0 12px 28px rgba(66,230,149,.12); transition: transform .15s ease }
+.btn:hover{ transform:translateY(-4px) }
+
+/* toasts */
+.toast{ position:fixed; bottom:20px; right:20px; z-index:90; display:flex; flex-direction:column; gap:10px }
+.toast .item{ padding:10px 14px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.02); box-shadow:var(--shadow-1) }
+
+/* reveal */
+.reveal{ opacity:0; transform:translateY(14px); transition: opacity .7s ease, transform .7s ease }
+.reveal.visible{ opacity:1; transform:none }
+
+/* footer */
+footer{ padding:26px; text-align:center; color:rgba(229,241,255,.7); border-top:1px solid rgba(255,255,255,.02); margin-top:28px }
+
+</style>
+</head>
+<body>
+
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#home" aria-label="Thinkable Media Home">
+      <!-- inline svg logo -->
+      <svg class="logo-svg" viewBox="0 0 256 256" role="img" aria-hidden="true">
+        <defs><linearGradient id="lg-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+        <rect x="24" y="28" width="208" height="200" rx="48" fill="url(#lg-h)"/>
+        <rect x="56" y="64" width="144" height="28" rx="14" fill="#0c1a22" opacity=".95"/>
+        <rect x="72" y="104" width="28" height="96" rx="14" fill="#0c1a22" opacity=".95"/>
+        <rect x="114" y="104" width="28" height="96" rx="14" fill="#0c1a22" opacity=".95"/>
+        <rect x="156" y="104" width="28" height="96" rx="14" fill="#0c1a22" opacity=".95"/>
+      </svg>
+      <span class="wordmark">Thinkable Media</span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About&nbsp;Us</a></li>
+        <li><a href="#contact">Contact&nbsp;Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO: only slogan + button centered -->
+<main id="home" class="hero" role="main">
+  <div class="hero-inner" aria-label="Hero">
+    <h1 class="hero-h">We Design Your Desire</h1>
+    <div>
+      <button class="hero-cta" id="getStarted" aria-haspopup="true">Get Started
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7M5 12h14" stroke="#061417" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="hero-sub">Student-powered. Affordable. Built to stand out.</div>
+    </div>
+  </div>
+</main>
+
+<!-- DOUBLE-LINED RIBBON -->
+<div class="ribbon-wrap">
+  <div class="ribbon">
+    <div class="track" aria-hidden="true" id="track1">
+      <!-- repeated sequence; duplicating so continuous loop is smooth -->
+      <div class="pill">UI / UX Design</div><div class="pill">Branding</div><div class="pill">Ad Making</div>
+      <div class="pill">Strategising</div><div class="pill">Website Build</div><div class="pill">App Build</div>
+      <div class="pill">UI / UX Design</div><div class="pill">Branding</div><div class="pill">Ad Making</div>
+      <div class="pill">Strategising</div><div class="pill">Website Build</div><div class="pill">App Build</div>
+    </div>
+    <div style="height:8px"></div>
+    <div class="track reverse" aria-hidden="true" id="track2">
+      <div class="pill">Case Studies</div><div class="pill">Reels</div><div class="pill">Design Systems</div>
+      <div class="pill">Launch Kits</div><div class="pill">Social Ads</div><div class="pill">UX Audits</div>
+      <div class="pill">Case Studies</div><div class="pill">Reels</div><div class="pill">Design Systems</div>
+      <div class="pill">Launch Kits</div><div class="pill">Social Ads</div><div class="pill">UX Audits</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="container reveal" aria-labelledby="srv-title">
+  <h2 id="srv-title" class="section-title">Services that ship growth</h2>
+  <p style="opacity:.85; margin:0 0 18px">Six focused offerings. Pick one or stack them together for a full-funnel push.</p>
+
+  <div class="grid" role="list">
+    <article class="service" role="listitem" tabindex="0" aria-expanded="false">
+      <h3>Product UI/UX Design</h3>
+      <p>Wireframes, prototypes and scalable design systems that reduce dev back-and-forth and increase retention.</p>
+      <div class="benefits">
+        <div class="chip">User research</div><div class="chip">Prototyping</div><div class="chip">Design system</div>
+      </div>
+      <div class="more">
+        <p style="margin-top:10px">We map flows, test with real users and ship a pixel-perfect UI with developer-ready assets and tokens.</p>
+      </div>
+    </article>
+
+    <article class="service" role="listitem" tabindex="0">
+      <h3>Brand Identity</h3>
+      <p>Logo systems, color & typography—brand kits made for social-first launch and consistent recognition.</p>
+      <div class="benefits">
+        <div class="chip">Logo suite</div><div class="chip">Brand book</div><div class="chip">Social kit</div>
+      </div>
+      <div class="more">
+        <p style="margin-top:10px">We build brands that are easy to run on tight budgets and look premium on every platform.</p>
+      </div>
+    </article>
+
+    <article class="service" role="listitem" tabindex="0">
+      <h3>Ad Making & Content</h3>
+      <p>Short-form vertical ads and motion-heavy social content designed to hook and convert quickly.</p>
+      <div class="benefits">
+        <div class="chip">Scripts</div><div class="chip">Reels</div><div class="chip">Motion</div>
+      </div>
+      <div class="more">
+        <p style="margin-top:10px">From concept to edit—we deliver A/B-ready creatives tuned for platforms like Instagram & YouTube.</p>
+      </div>
+    </article>
+
+    <article class="service" role="listitem" tabindex="0">
+      <h3>Strategy & Growth</h3>
+      <p>Positioning, launch playbooks, and growth sprints for early-stage brands and creators.</p>
+      <div class="benefits">
+        <div class="chip">GTM</div><div class="chip">Content plan</div><div class="chip">KPI sprints</div>
+      </div>
+      <div class="more">
+        <p style="margin-top:10px">We help you pick channels, set measurable goals and run lean experiments that move the needle.</p>
+      </div>
+    </article>
+
+    <article class="service" role="listitem" tabindex="0">
+      <h3>Website Design & Build</h3>
+      <p>Fast, accessible websites with crisp UX and lightweight code for better SEO and conversions.</p>
+      <div class="benefits">
+        <div class="chip">Landing pages</div><div class="chip">WCAG basics</div><div class="chip">Performance</div>
+      </div>
+      <div class="more">
+        <p style="margin-top:10px">We ship responsive pages and integrate analytics so you can iterate based on real data.</p>
+      </div>
+    </article>
+
+    <article class="service" role="listitem" tabindex="0">
+      <h3>App UI & Handover</h3>
+      <p>Mobile-first UI kits and developer-ready handoffs to speed up app launches and improve retention.</p>
+      <div class="benefits">
+        <div class="chip">Mobile patterns</div><div class="chip">Animations</div><div class="chip">Handoff</div>
+      </div>
+      <div class="more">
+        <p style="margin-top:10px">We produce platform-specific assets and test flows so devs can implement quickly without guesswork.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ABOUT + KPIs -->
+<section id="about" class="container reveal" aria-labelledby="about-title">
+  <h2 id="about-title" class="section-title">About Thinkable Media</h2>
+  <div class="about">
+    <div class="panel">
+      <p style="margin-top:0"><strong>Thinkable Media</strong> is a teen-led creative design agency built for the now. We pair <em>fresh perspective</em> with <em>serious craft</em> to deliver premium work at friendly prices. Our motto is simple: <strong>“We Design Your Desire.”</strong></p>
+      <p>We’re the affordable alternative to expensive agencies—no bloated overhead, just tight processes, fast turnarounds, and transparent deliverables. We help founders, creators and local brands launch with visuals that convert.</p>
+
+      <div class="kpis">
+        <div class="kpi"><div style="font-weight:900;font-size:1.2rem">48h Sprints</div><div style="opacity:.8">rapid cycles</div></div>
+        <div class="kpi"><div style="font-weight:900;font-size:1.2rem">All-in-One</div><div style="opacity:.8">brand → build</div></div>
+        <div class="kpi"><div style="font-weight:900;font-size:1.2rem">Student-Friendly</div><div style="opacity:.8">startup rates</div></div>
+      </div>
+    </div>
+
+    <div class="panel" style="display:grid;place-items:center">
+      <div style="text-align:center">
+        <div style="font-weight:800;margin-bottom:8px">What makes us different?</div>
+        <ul style="text-align:left; margin:0; padding-left:18px">
+          <li>Trend-aware design with performance-first implementation</li>
+          <li>Flexible deliverables—pay for what you need</li>
+          <li>Clear weekly updates and friendly pricing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cases / Testimonials -->
+  <div class="cases" aria-hidden="false" style="margin-top:20px">
+    <div class="case">
+      <strong>Case: Campus Starter Kit</strong>
+      <p style="opacity:.85">Brand + landing page for a student-run clothing drop. +32% conversion in first week.</p>
+    </div>
+    <div class="case">
+      <strong>Testimonial - Asha, Founder</strong>
+      <p style="opacity:.85">"Thinkable Media's reels helped our launch get 4x engagement. Quick, smart, and creative."</p>
+    </div>
+    <div class="case">
+      <strong>Case: App Prototype</strong>
+      <p style="opacity:.85">Interactive prototypes and animations handed off giving devs a 40% faster implementation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT redesigned -->
+<section id="contact" class="container reveal" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="section-title">Contact Us</h2>
+
+  <div class="contact-wrap">
+    <div class="contact-card" aria-labelledby="contact-card-title">
+      <h3 id="contact-card-title">Book a quick meeting</h3>
+      <p style="opacity:.85; margin-top:2px">Fill details and we’ll open a Gmail draft with everything ready — just press Send.</p>
+
+      <form id="contactForm" autocomplete="on">
+        <div class="field">
+          <label for="name" style="font-weight:600">Your Name</label>
+          <input id="name" name="name" type="text" placeholder="Kishore" required>
+        </div>
+
+        <div class="field">
+          <label for="email" style="font-weight:600">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="purpose" style="font-weight:600">Purpose</label>
+          <textarea id="purpose" name="purpose" placeholder="Describe your project briefly…" required></textarea>
+        </div>
+
+        <div class="field">
+          <label style="font-weight:600">Pick a preferred slot (optional)</label>
+          <div class="time-choices" role="radiogroup" aria-label="Time choices">
+            <button type="button" data-val="Tomorrow 4pm">Tomorrow 4pm</button>
+            <button type="button" data-val="Tomorrow 6pm">Tomorrow 6pm</button>
+            <button type="button" data-val="Next Mon 5pm">Next Mon 5pm</button>
+          </div>
+          <input id="slot" name="slot" type="hidden">
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; margin-top:12px">
+          <button type="submit" class="btn">Book a meeting via Gmail</button>
+          <button type="button" class="btn" id="startChat" style="background:linear-gradient(90deg,#7dd3fc,#a78bfa); color:#041018">Quick Chat</button>
+        </div>
+      </form>
+
+      <div style="margin-top:12px; font-size:.95rem; opacity:.82">
+        <strong>Or reach us:</strong> <a href="mailto:thinkablemediaa@gmail.com" style="color:var(--text)">thinkablemediaa@gmail.com</a>
+      </div>
+    </div>
+
+    <aside class="side" aria-label="Contact details">
+      <div style="text-align:center">
+        <div style="font-weight:800; margin-bottom:6px">Instagram</div>
+        <a href="https://www.instagram.com/thinkable.mediaa/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener" class="mono" style="color:var(--text)">@thinkable.mediaa</a>
+      </div>
+
+      <div style="text-align:center; margin-top:4px">
+        <div style="font-weight:700">Scan our IG QR</div>
+        <!-- auto-generated QR image -->
+        <img id="qrImg" alt="Instagram QR" src="" />
+        <div style="opacity:.78; font-size:.95rem; margin-top:8px">Open camera & scan</div>
+      </div>
+
+      <div style="margin-top:12px; text-align:center">
+        <div style="font-weight:700">Office Hours</div>
+        <div style="opacity:.85">Mon — Sat • 9:00 — 18:00</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <a href="https://www.instagram.com/thinkable.mediaa/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener" aria-label="Open Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+      </svg>
+      Instagram
+    </a>
+    <span>•</span>
+    <span>© 2025 Thinkable Media. All rights reserved.</span>
+  </div>
+</footer>
+
+<!-- Toasts -->
+<div class="toast" id="toasts" aria-live="polite"></div>
+
+<script>
+/* ========= SMOOTH SCROLL ========= */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+
+/* ========= HERO GET STARTED ========= */
+document.getElementById('getStarted').addEventListener('click', ()=>{
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  toast("Opening contact form…", "success");
+  setTimeout(()=>toast("Fill your details & Gmail will open.", "info"), 900);
+});
+
+/* ========= RIBBON - ensure both tracks stay seamless sized ======== */
+(function fixTracks(){
+  // duplicate each track's content until it's wider than its container for smoothness
+  const tracks = document.querySelectorAll('.track');
+  tracks.forEach(t=>{
+    const parentW = t.parentElement.offsetWidth || window.innerWidth;
+    // duplicate children until content width > parentW * 2
+    let attempts = 0;
+    while(t.scrollWidth < parentW * 2 && attempts < 6){
+      t.innerHTML += t.innerHTML;
+      attempts++;
+    }
+  });
+})();
+
+/* ========= SERVICE EXPAND ========= */
+document.querySelectorAll('.service').forEach(card=>{
+  const toggle = ()=> {
+    const open = card.classList.toggle('open');
+    card.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  card.addEventListener('click', toggle);
+  card.addEventListener('keypress', e=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); toggle(); }});
+});
+
+/* ========= CONTACT FORM -> Gmail draft ========= */
+const EMAIL = "thinkablemediaa@gmail.com";
+document.getElementById('contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email= document.getElementById('email').value.trim();
+  const purpose = document.getElementById('purpose').value.trim();
+  const slot = document.getElementById('slot').value.trim();
+  let body =
+`Hi Thinkable Media team,
+
+I’m ${name} (${email}).
+
+Purpose:
+${purpose}
+${slot ? `\nPreferred slot: ${slot}` : ''}
+
+Please suggest a time for a quick call.
+— Sent from Thinkable Media website`;
+  const subject = `Meeting request from ${name}`;
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  // Try to open Gmail web compose first (desktop), fallback to mailto
+  const gmailWeb = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const w = window.open(gmailWeb, '_blank');
+  if(!w) { window.location.href = mailto; }
+  toast("Composing email…", "success");
+});
+
+/* quick chat button (opens mailto with short message) */
+document.getElementById('startChat').addEventListener('click', ()=>{
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent("Quick chat")}&body=${encodeURIComponent("Hi Thinkable Media — I'd like a quick chat about a project.")}`;
+  window.location.href = mailto;
+});
+
+/* time slot buttons populate hidden input */
+document.querySelectorAll('.time-choices button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.getElementById('slot').value = btn.dataset.val;
+    document.querySelectorAll('.time-choices button').forEach(b=>b.style.outline='none');
+    btn.style.boxShadow = '0 8px 26px rgba(125,211,252,.12)';
+  });
+});
+
+/* ========= QR generation (uses qrserver API) ========= */
+const igLink = "https://www.instagram.com/thinkable.mediaa/?utm_source=ig_web_button_share_sheet";
+document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=${encodeURIComponent(igLink)}`;
+
+/* ========= TOASTS ========= */
+function toast(msg, kind="info"){
+  const host = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = 'item';
+  el.style.minWidth = '180px';
+  el.style.display='flex';
+  el.style.alignItems='center';
+  el.style.justifyContent='space-between';
+  el.innerHTML = `<div style="display:flex;gap:10px;align-items:center"><span style="width:10px;height:10px;border-radius:999px;background:${kind==='success'?'#42e695':'#7dd3fc'};box-shadow:0 0 14px rgba(0,0,0,.2)"></span><div>${msg}</div></div>
+                  <button style="background:transparent;border:0;color:var(--text);cursor:pointer">✕</button>`;
+  host.appendChild(el);
+  const btn = el.querySelector('button');
+  btn.addEventListener('click', ()=> el.remove());
+  setTimeout(()=>el.remove(), 4200);
+}
+
+/* ========= SCROLL REVEAL ========= */
+const io = new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }) }, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ========= 3D TILT (hero card removed but keep for potential hero 3D) ========= */
+const tilt = document.getElementById('tilt');
+if(tilt){
+  tilt.addEventListener('mousemove', e=>{
+    const r = tilt.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5;
+    const y = (e.clientY - r.top)/r.height - .5;
+    tilt.style.transform = `rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+  });
+  tilt.addEventListener('mouseleave', ()=> tilt.style.transform = 'rotateY(0) rotateX(0)');
+}
+
+/* ========= PARTICLES ========= */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d', { alpha:true });
+let W = canvas.width = innerWidth, H = canvas.height = innerHeight;
+addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+const palette = ['#7dd3fc','#a78bfa','#ff6ec4','#7dd3fc'];
+const dots = []; const COUNT = Math.min(120, Math.floor((W*H)/20000));
+for(let i=0;i<COUNT;i++){ dots.push({ x: Math.random()*W, y: Math.random()*H, vx:(Math.random()-.5)*.6, vy:(Math.random()-.5)*.6, r: Math.random()*1.8 + .6, c: palette[(Math.random()*palette.length)|0] }); }
+function step(){
+  ctx.clearRect(0,0,W,H);
+  const g = ctx.createRadialGradient(W*.8,H*.2,20, W*.8,H*.2, Math.max(W,H));
+  g.addColorStop(0,'rgba(125,211,252,.04)'); g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  for(const p of dots){
+    p.x += p.vx; p.y += p.vy;
+    if(p.x<0||p.x>W) p.vx*=-1;
+    if(p.y<0||p.y>H) p.vy*=-1;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle = p.c; ctx.globalAlpha=.75; ctx.fill(); ctx.globalAlpha=1;
+  }
+  for(let i=0;i<dots.length;i++){
+    for(let j=i+1;j<dots.length;j++){
+      const a = dots[i], b = dots[j]; const dx = a.x-b.x, dy = a.y-b.y, d = Math.hypot(dx,dy);
+      if(d<110){
+        ctx.strokeStyle = 'rgba(167,139,250,.12)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(step);
+}
+step();
+</script>
+</body>
+</html>
+
